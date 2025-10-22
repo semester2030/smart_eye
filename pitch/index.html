@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMART EYE - Investor Pitch Deck</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.0/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.0/theme/black.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Cairo:wght@300;400;600;700&display=swap');
+        
+        :root {
+            --primary-color: #5D9CEC;
+            --secondary-color: #4A89DC;
+            --accent-color: #00E676;
+            --dark-bg: #1a1a2e;
+            --light-text: #ffffff;
+        }
+
+        .reveal {
+            font-family: 'Poppins', 'Cairo', sans-serif;
+        }
+
+        .reveal[lang="ar"] {
+            font-family: 'Cairo', 'Poppins', sans-serif;
+            direction: rtl;
+        }
+
+        .reveal .slides {
+            text-align: center;
+        }
+
+        .reveal h1, .reveal h2, .reveal h3 {
+            color: var(--primary-color);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .reveal h1 {
+            font-size: 3.5em;
+            font-weight: 700;
+            margin-bottom: 0.5em;
+        }
+
+        .reveal h2 {
+            font-size: 2.5em;
+            font-weight: 600;
+        }
+
+        .reveal h3 {
+            font-size: 1.8em;
+            font-weight: 500;
+        }
+
+        .logo-container {
+            margin: 2em auto;
+            padding: 2em;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(93, 156, 236, 0.3);
+            max-width: 600px;
+        }
+
+        .logo-container img {
+            max-width: 100%;
+            height: auto;
+            filter: brightness(1.1);
+        }
+
+        .tagline {
+            font-size: 1.5em;
+            color: var(--accent-color);
+            margin-top: 1em;
+            font-weight: 300;
+        }
+
+        .problem-box, .solution-box {
+            background: rgba(255,255,255,0.05);
+            border-left: 5px solid var(--primary-color);
+            padding: 2em;
+            margin: 1em auto;
+            border-radius: 10px;
+            max-width: 800px;
+            text-align: left;
+        }
+
+        .reveal[lang="ar"] .problem-box,
+        .reveal[lang="ar"] .solution-box {
+            border-left: none;
+            border-right: 5px solid var(--primary-color);
+            text-align: right;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2em;
+            margin: 2em 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, rgba(93, 156, 236, 0.2), rgba(74, 137, 220, 0.2));
+            padding: 2em;
+            border-radius: 15px;
+            border: 2px solid var(--primary-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(93, 156, 236, 0.4);
+        }
+
+        .stat-number {
+            font-size: 3em;
+            font-weight: 700;
+            color: var(--accent-color);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1.2em;
+            color: var(--light-text);
+            margin-top: 0.5em;
+        }
+
+        .feature-list {
+            text-align: left;
+            max-width: 800px;
+            margin: 2em auto;
+            font-size: 1.3em;
+        }
+
+        .reveal[lang="ar"] .feature-list {
+            text-align: right;
+        }
+
+        .feature-list li {
+            margin: 1em 0;
+            padding-left: 2em;
+            position: relative;
+        }
+
+        .reveal[lang="ar"] .feature-list li {
+            padding-left: 0;
+            padding-right: 2em;
+        }
+
+        .feature-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+            font-size: 1.5em;
+        }
+
+        .reveal[lang="ar"] .feature-list li::before {
+            left: auto;
+            right: 0;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, var(--accent-color), #00C853);
+            color: white;
+            padding: 1em 3em;
+            border-radius: 50px;
+            font-size: 1.5em;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: inline-block;
+            margin-top: 2em;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(0, 230, 118, 0.4);
+        }
+
+        .lang-switch {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8em 1.5em;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .lang-switch:hover {
+            background: var(--secondary-color);
+            transform: scale(1.05);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2em;
+            margin: 2em 0;
+        }
+
+        .team-member {
+            background: rgba(255,255,255,0.05);
+            padding: 2em;
+            border-radius: 15px;
+            border: 2px solid var(--primary-color);
+        }
+
+        .team-member img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin-bottom: 1em;
+            border: 3px solid var(--accent-color);
+        }
+
+        .revenue-model {
+            background: linear-gradient(135deg, rgba(93, 156, 236, 0.1), rgba(74, 137, 220, 0.1));
+            padding: 2em;
+            border-radius: 15px;
+            margin: 2em auto;
+            max-width: 900px;
+        }
+
+        .milestone {
+            background: rgba(0, 230, 118, 0.1);
+            border-left: 4px solid var(--accent-color);
+            padding: 1.5em;
+            margin: 1em 0;
+            border-radius: 8px;
+        }
+
+        .reveal[lang="ar"] .milestone {
+            border-left: none;
+            border-right: 4px solid var(--accent-color);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .highlight {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body>
+    <button class="lang-switch" onclick="toggleLanguage()">
+        <span id="langText">العربية</span>
+    </button>
+
+    <div class="reveal" lang="en">
+        <div class="slides">
+            <!-- Slide 1: Title -->
+            <section data-background-gradient="linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)">
+                <div class="logo-container floating">
+                    <img src="../assets/images/logo/smart_eye_logo.png" alt="SMART EYE Logo">
+                </div>
+                <h1 class="gradient-text" data-en="SMART EYE" data-ar="سمارت آي">SMART EYE</h1>
+                <p class="tagline" data-en="AI-Powered Restaurant Monitoring & Quality Management" 
+                   data-ar="نظام ذكي لمراقبة المطاعم وإدارة الجودة">
+                    AI-Powered Restaurant Monitoring & Quality Management
+                </p>
+            </section>
+
+            <!-- Slide 2: Who We Are -->
+            <section data-background-gradient="linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%)">
+                <h2 data-en="Who We Are" data-ar="من نحن">Who We Are</h2>
+                <div class="problem-box">
+                    <p style="font-size: 1.4em; line-height: 1.8;" 
+                       data-en="We are a technology company revolutionizing the restaurant industry through AI-powered computer vision. Our mission is to help restaurants maintain the highest standards of hygiene, safety, and service quality automatically."
+                       data-ar="نحن شركة تقنية تُحدث ثورة في صناعة المطاعم من خلال الرؤية الحاسوبية المدعومة بالذكاء الاصطناعي. مهمتنا هي مساعدة المطاعم في الحفاظ على أعلى معايير النظافة والسلامة وجودة الخدمة تلقائياً.">
+                        We are a technology company revolutionizing the restaurant industry through AI-powered computer vision. 
+                        Our mission is to help restaurants maintain the highest standards of hygiene, safety, and service quality automatically.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Slide 3: The Problem -->
+            <section data-background-gradient="linear-gradient(135deg, #ff0844 0%, #ffb199 100%)">
+                <h2 data-en="The Problem" data-ar="المشكلة">The Problem</h2>
+                <ul class="feature-list">
+                    <li data-en="Manual monitoring is time-consuming and error-prone" 
+                        data-ar="المراقبة اليدوية تستغرق وقتاً طويلاً وعرضة للأخطاء">
+                        Manual monitoring is time-consuming and error-prone
+                    </li>
+                    <li data-en="70% of health violations go undetected until inspection" 
+                        data-ar="70% من مخالفات الصحة لا يتم اكتشافها حتى التفتيش">
+                        70% of health violations go undetected until inspection
+                    </li>
+                    <li data-en="Poor hygiene costs restaurants $75B annually in fines and reputation damage" 
+                        data-ar="سوء النظافة يكلف المطاعم 75 مليار دولار سنوياً في الغرامات والسمعة">
+                        Poor hygiene costs restaurants $75B annually in fines and reputation damage
+                    </li>
+                    <li data-en="Staff compliance is difficult to enforce consistently" 
+                        data-ar="صعوبة فرض التزام الموظفين بشكل مستمر">
+                        Staff compliance is difficult to enforce consistently
+                    </li>
+                    <li data-en="Limited insights into customer service and wait times" 
+                        data-ar="رؤى محدودة حول خدمة العملاء وأوقات الانتظار">
+                        Limited insights into customer service and wait times
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Slide 4: The Solution -->
+            <section data-background-gradient="linear-gradient(135deg, #00b09b 0%, #96c93d 100%)">
+                <h2 data-en="Our Solution" data-ar="الحل">Our Solution</h2>
+                <div class="solution-box">
+                    <h3 data-en="SMART EYE: 24/7 AI-Powered Monitoring" data-ar="سمارت آي: مراقبة ذكية على مدار الساعة">
+                        SMART EYE: 24/7 AI-Powered Monitoring
+                    </h3>
+                    <ul class="feature-list" style="margin-top: 2em;">
+                        <li data-en="Real-time PPE detection (gloves, masks, hair nets)" 
+                            data-ar="كشف معدات الحماية الشخصية في الوقت الفعلي">
+                            <strong>Real-time PPE detection</strong> (gloves, masks, hair nets)
+                        </li>
+                        <li data-en="Hygiene compliance monitoring & instant alerts" 
+                            data-ar="مراقبة الامتثال للنظافة وتنبيهات فورية">
+                            <strong>Hygiene compliance</strong> monitoring & instant alerts
+                        </li>
+                        <li data-en="Queue management & customer flow analysis" 
+                            data-ar="إدارة الطوابير وتحليل تدفق العملاء">
+                            <strong>Queue management</strong> & customer flow analysis
+                        </li>
+                        <li data-en="Automatic reporting for health inspections" 
+                            data-ar="تقارير تلقائية للتفتيش الصحي">
+                            <strong>Automatic reporting</strong> for health inspections
+                        </li>
+                        <li data-en="Privacy-first with automatic face blurring" 
+                            data-ar="الخصوصية أولاً مع طمس الوجوه تلقائياً">
+                            <strong>Privacy-first</strong> with automatic face blurring
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Slide 5: Market Opportunity -->
+            <section data-background-gradient="linear-gradient(135deg, #667eea 0%, #764ba2 100%)">
+                <h2 data-en="Market Opportunity" data-ar="فرصة السوق">Market Opportunity</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-number">$900B</span>
+                        <span class="stat-label" data-en="Global Restaurant Market" data-ar="سوق المطاعم العالمي">
+                            Global Restaurant Market
+                        </span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">15M+</span>
+                        <span class="stat-label" data-en="Restaurants Worldwide" data-ar="مطعم حول العالم">
+                            Restaurants Worldwide
+                        </span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">$15B</span>
+                        <span class="stat-label" data-en="Restaurant Tech Market" data-ar="سوق تقنيات المطاعم">
+                            Restaurant Tech Market
+                        </span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">28%</span>
+                        <span class="stat-label" data-en="Annual Growth Rate" data-ar="معدل النمو السنوي">
+                            Annual Growth Rate
+                        </span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 6: Product Demo -->
+            <section data-background-gradient="linear-gradient(135deg, #f093fb 0%, #f5576c 100%)">
+                <h2 data-en="Product Features" data-ar="مميزات المنتج">Product Features</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3 data-en="🎥 Live Monitoring" data-ar="🎥 مراقبة مباشرة">🎥 Live Monitoring</h3>
+                        <p data-en="Real-time video analysis from existing cameras" 
+                           data-ar="تحليل الفيديو في الوقت الفعلي من الكاميرات الموجودة">
+                            Real-time video analysis from existing cameras
+                        </p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 data-en="🤖 AI Detection" data-ar="🤖 الكشف بالذكاء الاصطناعي">🤖 AI Detection</h3>
+                        <p data-en="Detect PPE violations, hygiene issues automatically" 
+                           data-ar="كشف مخالفات معدات الحماية ومشاكل النظافة تلقائياً">
+                            Detect PPE violations, hygiene issues automatically
+                        </p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 data-en="📊 Analytics" data-ar="📊 التحليلات">📊 Analytics</h3>
+                        <p data-en="Detailed insights & compliance reports" 
+                           data-ar="رؤى تفصيلية وتقارير الامتثال">
+                            Detailed insights & compliance reports
+                        </p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 data-en="🔔 Alerts" data-ar="🔔 التنبيهات">🔔 Alerts</h3>
+                        <p data-en="Instant notifications for violations" 
+                           data-ar="إشعارات فورية للمخالفات">
+                            Instant notifications for violations
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 7: Business Model -->
+            <section data-background-gradient="linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)">
+                <h2 data-en="Business Model" data-ar="نموذج العمل">Business Model</h2>
+                <div class="revenue-model">
+                    <h3 data-en="SaaS Subscription Model" data-ar="نموذج اشتراك SaaS">SaaS Subscription Model</h3>
+                    <div class="stats-grid" style="margin-top: 2em;">
+                        <div class="stat-card">
+                            <span class="stat-number">$99</span>
+                            <span class="stat-label" data-en="Starter Plan/month" data-ar="باقة البداية/شهرياً">
+                                Starter Plan/month
+                            </span>
+                            <p style="font-size: 0.9em; margin-top: 1em;" data-en="1-3 cameras" data-ar="1-3 كاميرات">1-3 cameras</p>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number">$299</span>
+                            <span class="stat-label" data-en="Professional/month" data-ar="باقة المحترفين/شهرياً">
+                                Professional/month
+                            </span>
+                            <p style="font-size: 0.9em; margin-top: 1em;" data-en="4-10 cameras" data-ar="4-10 كاميرات">4-10 cameras</p>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number">$799</span>
+                            <span class="stat-label" data-en="Enterprise/month" data-ar="باقة المؤسسات/شهرياً">
+                                Enterprise/month
+                            </span>
+                            <p style="font-size: 0.9em; margin-top: 1em;" data-en="Unlimited cameras" data-ar="كاميرات غير محدودة">Unlimited cameras</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 8: Traction & Milestones -->
+            <section data-background-gradient="linear-gradient(135deg, #fa709a 0%, #fee140 100%)">
+                <h2 data-en="Traction & Milestones" data-ar="الإنجازات والمراحل">Traction & Milestones</h2>
+                <div class="milestone">
+                    <h3 data-en="✅ MVP Developed & Tested" data-ar="✅ تم تطوير واختبار النموذج الأولي">
+                        ✅ MVP Developed & Tested
+                    </h3>
+                    <p data-en="Fully functional prototype with AI detection capabilities" 
+                       data-ar="نموذج أولي يعمل بكامل طاقته مع قدرات الكشف بالذكاء الاصطناعي">
+                        Fully functional prototype with AI detection capabilities
+                    </p>
+                </div>
+                <div class="milestone">
+                    <h3 data-en="🎯 Pilot Customers Secured" data-ar="🎯 تأمين عملاء تجريبيين">
+                        🎯 Pilot Customers Secured
+                    </h3>
+                    <p data-en="5 restaurants signed for pilot program" 
+                       data-ar="5 مطاعم وقعت للبرنامج التجريبي">
+                        5 restaurants signed for pilot program
+                    </p>
+                </div>
+                <div class="milestone">
+                    <h3 data-en="🚀 Ready to Scale" data-ar="🚀 جاهز للتوسع">
+                        🚀 Ready to Scale
+                    </h3>
+                    <p data-en="Platform ready for mass deployment" 
+                       data-ar="المنصة جاهزة للنشر الجماعي">
+                        Platform ready for mass deployment
+                    </p>
+                </div>
+            </section>
+
+            <!-- Slide 9: Investment Ask -->
+            <section data-background-gradient="linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)">
+                <h2 data-en="Investment Opportunity" data-ar="فرصة الاستثمار">Investment Opportunity</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-number">$500K</span>
+                        <span class="stat-label" data-en="Seed Round" data-ar="جولة التمويل الأولية">
+                            Seed Round
+                        </span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">15%</span>
+                        <span class="stat-label" data-en="Equity" data-ar="حصة الملكية">
+                            Equity
+                        </span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">$3.3M</span>
+                        <span class="stat-label" data-en="Pre-money Valuation" data-ar="التقييم قبل الاستثمار">
+                            Pre-money Valuation
+                        </span>
+                    </div>
+                </div>
+                <div class="solution-box" style="margin-top: 3em;">
+                    <h3 data-en="Use of Funds:" data-ar="استخدام الأموال:">Use of Funds:</h3>
+                    <ul class="feature-list">
+                        <li data-en="40% - Product Development & AI Enhancement" 
+                            data-ar="40% - تطوير المنتج وتحسين الذكاء الاصطناعي">
+                            40% - Product Development & AI Enhancement
+                        </li>
+                        <li data-en="30% - Sales & Marketing" 
+                            data-ar="30% - المبيعات والتسويق">
+                            30% - Sales & Marketing
+                        </li>
+                        <li data-en="20% - Team Expansion" 
+                            data-ar="20% - توسيع الفريق">
+                            20% - Team Expansion
+                        </li>
+                        <li data-en="10% - Operations & Infrastructure" 
+                            data-ar="10% - العمليات والبنية التحتية">
+                            10% - Operations & Infrastructure
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Slide 10: Contact -->
+            <section data-background-gradient="linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)">
+                <div class="logo-container floating">
+                    <img src="../assets/images/logo/smart_eye_logo.png" alt="SMART EYE Logo">
+                </div>
+                <h2 data-en="Let's Build the Future Together" data-ar="لنبني المستقبل معاً">
+                    Let's Build the Future Together
+                </h2>
+                <p class="tagline" data-en="Join us in revolutionizing restaurant quality management" 
+                   data-ar="انضم إلينا في إحداث ثورة في إدارة جودة المطاعم">
+                    Join us in revolutionizing restaurant quality management
+                </p>
+                <div style="margin-top: 3em; font-size: 1.3em;">
+                    <p data-en="📧 Email: contact@smarteye.ai" data-ar="📧 البريد: contact@smarteye.ai">
+                        📧 Email: contact@smarteye.ai
+                    </p>
+                    <p data-en="🌐 Website: www.smarteye.ai" data-ar="🌐 الموقع: www.smarteye.ai">
+                        🌐 Website: www.smarteye.ai
+                    </p>
+                    <p data-en="📱 Phone: +966 XX XXX XXXX" data-ar="📱 الهاتف: +966 XX XXX XXXX">
+                        📱 Phone: +966 XX XXX XXXX
+                    </p>
+                </div>
+                <button class="cta-button" data-en="Schedule a Demo" data-ar="احجز عرضاً توضيحياً">
+                    Schedule a Demo
+                </button>
+            </section>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.0/reveal.min.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            transition: 'slide',
+            transitionSpeed: 'fast',
+            backgroundTransition: 'zoom',
+            controls: true,
+            progress: true,
+            center: true,
+            slideNumber: true,
+            keyboard: true,
+            overview: true,
+            touch: true,
+            loop: false,
+            rtl: false,
+            mouseWheel: true,
+            width: '100%',
+            height: '100%',
+            margin: 0.04,
+            minScale: 0.2,
+            maxScale: 2.0
+        });
+
+        let currentLang = 'en';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+            const reveal = document.querySelector('.reveal');
+            reveal.setAttribute('lang', currentLang);
+            
+            document.getElementById('langText').textContent = currentLang === 'en' ? 'العربية' : 'English';
+            
+            // Update all text elements
+            document.querySelectorAll('[data-en]').forEach(element => {
+                if (currentLang === 'ar' && element.hasAttribute('data-ar')) {
+                    element.textContent = element.getAttribute('data-ar');
+                } else if (currentLang === 'en') {
+                    element.textContent = element.getAttribute('data-en');
+                }
+            });
+
+            // Update RTL
+            Reveal.configure({ rtl: currentLang === 'ar' });
+        }
+
+        // Keyboard shortcut for language toggle
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'l' || e.key === 'L') {
+                toggleLanguage();
+            }
+        });
+    </script>
+</body>
+</html>
+
